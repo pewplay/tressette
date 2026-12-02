@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tressette</title>
+  <link rel="stylesheet" href="style.css">
+  <style>:root { --bg: #3a1a12; --accent: #d9a441; }</style>
+</head>
+<body>
+  <main id="game-container">
+    <canvas id="game" aria-label="Tressette game area"></canvas>
+
+    <div class="topbar">
+      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
+      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+    </div>
+
+    <!-- Menu / pausa / fine partita -->
+    <div id="overlay" class="overlay">
+      <div class="overlay-content">
+        <h1 id="overlay-title"></h1>
+        <p id="overlay-text"></p>
+        <div id="overlay-choices"></div>
+        <div id="overlay-buttons"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
+  <script>window.PP_INFO = {"howToPlay": "Tap a card to play it. You must follow the suit that was led if you can. The highest card of the led suit takes the trick, in the order 3, 2, Ace, King, Knight, Jack, 7, 6, 5, 4. Collect Aces and court cards to score points.", "controls": [{"input": "Tap a card", "action": "Play it"}, {"input": "Number keys 1-0", "action": "Play a card from your hand"}, {"input": "Enter", "action": "Next hand"}, {"input": "Esc / P", "action": "Pause"}], "tips": ["A Three is the strongest card: use it to capture an Ace.", "Leading a Two is safe once the Three of that suit has gone.", "Remember which cards the CPU has drawn from the stock.", "When you cannot follow suit, throw away a card worth nothing."]};</script>
+  <script src="kit.js"></script>
+  <script src="art.js"></script>
+  <script src="itcards.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

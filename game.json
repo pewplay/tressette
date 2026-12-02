@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
+  "title": "Tressette",
+  "description": "Play Tressette, the classic Italian trick-taking card game, one on one against the CPU with a traditional deck. Free in your browser.",
+  "about": "Tressette is one of Italy's best-loved card games, played here face to face with a CPU opponent on a checked tablecloth in a cosy trattoria. It uses the forty-card Italian deck with coins, cups, swords and clubs, and the King, Knight and Jack drawn as full figures.\n\nEach player starts with ten cards. The leader plays any card and the other player must follow suit if they can; the highest card of the suit led wins the trick. In Tressette the strongest card is the Three, followed by the Two, the Ace, then King, Knight, Jack and the numbers from Seven down to Four. After each trick both players draw from the stock, and the card the CPU draws is shown to you, just as at a real table.\n\nAces are worth a full point, while Threes, Twos and picture cards are worth a third of a point each, and the last trick earns a bonus point. Play to 11, 21 or 31 points.",
+  "howToPlay": "Tap a card to play it. You must follow the suit that was led if you can. The highest card of the led suit takes the trick, in the order 3, 2, Ace, King, Knight, Jack, 7, 6, 5, 4. Collect Aces and court cards to score points.",
+  "controls": [
+    {
+      "input": "Tap a card",
+      "action": "Play it"
+    },
+    {
+      "input": "Number keys 1-0",
+      "action": "Play a card from your hand"
+    },
+    {
+      "input": "Enter",
+      "action": "Next hand"
+    },
+    {
+      "input": "Esc / P",
+      "action": "Pause"
+    }
+  ],
+  "tips": [
+    "A Three is the strongest card: use it to capture an Ace.",
+    "Leading a Two is safe once the Three of that suit has gone.",
+    "Remember which cards the CPU has drawn from the stock.",
+    "When you cannot follow suit, throw away a card worth nothing."
+  ],
+  "faq": [
+    {
+      "question": "Is Tressette free to play?",
+      "answer": "Yes. Tressette is free and runs in your browser, with no download or account."
+    },
+    {
+      "question": "How many points are there in a hand?",
+      "answer": "Eleven: ten from the cards (four Aces plus thirds from Threes, Twos and court cards) and one for the last trick."
+    },
+    {
+      "question": "Does this version use declarations?",
+      "answer": "No. This is the plain two-player game without accusi, so all points come from the tricks you take."
+    }
+  ],
+  "category": "Card",
+  "tags": [
+    "tressette",
+    "italian cards",
+    "trick taking",
+    "cards",
+    "vs cpu"
+  ],
+  "author": "PewPlay",
+  "playMode": "SinglePlayer",
+  "orientation": "any",
+  "cover": "cover.jpg",
+  "screenshots": [
+    "screenshots/1.jpg",
+    "screenshots/2.jpg",
+    "screenshots/3.jpg"
+  ],
+  "added": "2026-12-01",
+  "draft": false
+}
