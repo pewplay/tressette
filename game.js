@@ -622,9 +622,45 @@
     else if (d.k === 'next' && S.phase === 'end') nextHand();
     else if (d.k === 'again') { againPeer = true; checkRematch(); }
   }
+  /* Firebase RTDB relay drops null and empty arrays/objects and stores
+     arrays as numeric-keyed objects: normalize everything received. */
+  function asArray(v) {
+    if (Array.isArray(v)) return v;
+    if (v && typeof v === 'object') {
+      var out = [];
+      Object.keys(v).forEach(function (k) { if (/^\d+$/.test(k)) out[+k] = v[k]; });
+      for (var i = 0; i < out.length; i++) if (!(i in out)) out[i] = null;
+      return out;
+    }
+    return [];
+  }
+  function asPair(v) { var a = asArray(v); return [a[0] || 0, a[1] || 0]; }
+  function normalizeSnapshot(snap) {
+    snap.guestHand = asArray(snap.guestHand).filter(Boolean);
+    snap.handN = asPair(snap.handN);
+    snap.trick = asArray(snap.trick).filter(Boolean);
+    snap.score = asPair(snap.score);
+    snap.takenThirds = asPair(snap.takenThirds);
+    snap.handPts = snap.handPts ? asPair(snap.handPts) : null;
+    var drawn = asArray(snap.lastDrawn);
+    snap.lastDrawn = [drawn[0] || null, drawn[1] || null];
+    snap.stockN = snap.stockN || 0;
+    snap.turn = snap.turn || 0;
+    snap.lead = snap.lead || 0;
+    snap.phase = snap.phase || 'play';
+    snap.lastWinner = snap.lastWinner == null ? -1 : snap.lastWinner;
+    snap.over = !!snap.over;
+    snap.winner = snap.winner == null ? -1 : snap.winner;
+    snap.handNo = snap.handNo || 0;
+    snap.target = snap.target || TARGETS[targetIdx];
+    snap.moves = snap.moves || 0;
+    snap.lastMsg = snap.lastMsg || '';
+    return snap;
+  }
   function applySnapshot(snap) {
     if (!snap || snap.seq <= appliedSeq) return;
     if (room && room.isHost) { appliedSeq = snap.seq; return; }
+    snap = normalizeSnapshot(snap);
     var prevMoves = G ? G.moves : 0;
     var wasOver = G && G.over, wasEnd = G && G.phase === 'end';
     appliedSeq = snap.seq; G = snap; localLock = false;
