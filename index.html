@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#3a1a12">
+  <meta name="theme-color" content="#5a2d18">
   <title>Tressette</title>
   <script src="ui/pewplay-theme.js"></script>
   <link rel="stylesheet" href="ui/pewplay-ui.css">
@@ -43,7 +43,7 @@
         </g>
       </symbol>
       <symbol id="i-cards" viewBox="0 0 100 100">
-        <rect x="2" y="2" width="96" height="96" rx="16" fill="#f3ead6"/>
+        <rect x="2" y="2" width="96" height="96" rx="16" fill="#e9c9c2"/><path d="M2 26h96M2 50h96M2 74h96M26 2v96M50 2v96M74 2v96" stroke="rgba(178,40,48,.35)" stroke-width="10"/>
         <g transform="rotate(-14 38 56)">
           <rect x="16" y="18" width="44" height="72" rx="6" fill="#fffaf0"/>
           <use href="#i-coins" x="22" y="34" width="32" height="32"/>
@@ -57,11 +57,27 @@
   </svg>
 
   <main id="app">
-    <div id="hud" class="hidden" aria-live="polite">
-      <span id="hud-turn" class="chip turn"></span>
-      <span id="hud-score" class="chip"></span>
-      <span id="hud-deck" class="chip"></span>
+    <div id="hud-mode" class="hidden" aria-live="polite">
+      <div class="mode-name" id="hud-mode-name">vs Computer</div>
+      <div class="mode-turn" id="hud-turn"></div>
+      <div class="mode-sub" id="hud-deck"></div>
     </div>
+
+    <div id="scoreboard" class="hidden" aria-live="off">
+      <div class="sb-side left" id="sb-side-l">
+        <div class="sb-name" id="sb-name-l">You</div>
+        <div class="sb-score" id="sb-score-l">0</div>
+        <div class="sb-sub" id="sb-sub-l">this hand 0</div>
+      </div>
+      <div class="sb-mid"><span id="hud-score">FIRST TO 21</span><span>3 · 2 · ACE WIN</span><span>FOLLOW SUIT</span></div>
+      <div class="sb-side right" id="sb-side-r">
+        <div class="sb-name" id="sb-name-r">CPU</div>
+        <div class="sb-score" id="sb-score-r">0</div>
+        <div class="sb-sub" id="sb-sub-r">this hand 0</div>
+      </div>
+    </div>
+
+    <div id="ping" class="hidden"><span class="dot">●</span> <span id="ping-ms">– ms</span></div>
 
     <section id="stage" class="hidden" aria-label="Tressette table">
       <canvas id="game" aria-label="Tressette table. Tap a card in your hand to play it. You must follow suit if you can."></canvas>
@@ -70,7 +86,10 @@
     </section>
 
     <div class="topbar">
-      <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+      <button id="btn-fullscreen" class="pp-iconbtn" type="button" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btn-pause" class="pp-iconbtn hidden" type="button" aria-label="Pause">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
       </button>
       <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
@@ -84,7 +103,7 @@
           <svg class="pp-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-cards"/></svg>
           <div>
             <h1 id="start-title" class="pp-start-title">Tressette</h1>
-            <p class="pp-start-lead">The classic Italian trick-taking game for two. Follow suit, win tricks with Threes, Twos and Aces, and reach the target first.</p>
+            <p class="pp-start-lead">The classic Italian trick-taking game for two, on a checked trattoria cloth. Follow suit, win tricks with Threes, Twos and Aces, and reach the target first. The score sits big at the top; the red button top-right is fullscreen.</p>
           </div>
         </header>
         <div class="target-row" role="group" aria-label="Play to">
@@ -98,9 +117,9 @@
         </div>
         <div class="pp-modes">
           <article class="pp-mode">
-            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#f3ead6"/><ellipse cx="80" cy="52" rx="72" ry="34" fill="rgba(178,40,48,.4)"/><g transform="rotate(-12 62 52)"><rect x="42" y="16" width="40" height="66" rx="5" fill="#fffaf0"/><use href="#i-coins" x="47" y="30" width="30" height="30"/></g><g transform="rotate(11 100 50)"><rect x="82" y="12" width="40" height="66" rx="5" fill="#fffaf0"/><use href="#i-swords" x="87" y="26" width="30" height="30"/></g><rect x="8" y="8" width="34" height="16" rx="8" fill="#161622"/><text x="25" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">CPU</text></svg>
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#6a3820"/><rect x="10" y="14" width="140" height="64" rx="8" fill="#f4ede0"/><path d="M10 30h140M10 46h140M10 62h140M34 14v64M58 14v64M82 14v64M106 14v64M130 14v64" stroke="rgba(190,40,40,.45)" stroke-width="8"/><g transform="rotate(-12 62 52)"><rect x="42" y="16" width="40" height="66" rx="5" fill="#fffaf0"/><use href="#i-coins" x="47" y="30" width="30" height="30"/></g><g transform="rotate(11 100 50)"><rect x="82" y="12" width="40" height="66" rx="5" fill="#fffaf0"/><use href="#i-swords" x="87" y="26" width="30" height="30"/></g><rect x="8" y="8" width="34" height="16" rx="8" fill="#161622"/><text x="25" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">CPU</text></svg>
             <h2 class="pp-mode-title">vs Computer</h2>
-            <p class="pp-mode-text">One on one against the CPU.</p>
+            <p class="pp-mode-text">One on one against the CPU: Easy, Normal or Expert, who counts the cards.</p>
             <div class="pp-seg" role="group" aria-label="Computer level">
               <button class="seg-btn lvl" type="button" data-level="0">Easy</button>
               <button class="seg-btn lvl" type="button" data-level="1">Normal</button>
@@ -109,15 +128,15 @@
             <button id="btn-cpu" class="pp-btn primary" type="button">Play</button>
           </article>
           <article class="pp-mode">
-            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#f3ead6"/><ellipse cx="80" cy="52" rx="72" ry="34" fill="rgba(178,40,48,.4)"/><g transform="rotate(-12 56 52)"><rect x="36" y="16" width="40" height="66" rx="5" fill="#fffaf0"/><use href="#i-cups" x="41" y="30" width="30" height="30"/></g><g transform="rotate(11 106 50)"><rect x="88" y="12" width="40" height="66" rx="5" fill="#fffaf0"/><use href="#i-clubs" x="93" y="26" width="30" height="30"/></g><circle cx="24" cy="80" r="8" fill="#161622"/><text x="24" y="83.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">1</text><rect x="128" y="72" width="16" height="16" rx="4" fill="#161622"/><text x="136" y="83.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">2</text></svg>
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#6a3820"/><rect x="10" y="14" width="140" height="64" rx="8" fill="#f4ede0"/><path d="M10 30h140M10 46h140M10 62h140M34 14v64M58 14v64M82 14v64M106 14v64M130 14v64" stroke="rgba(190,40,40,.45)" stroke-width="8"/><g transform="rotate(-12 56 52)"><rect x="36" y="16" width="40" height="66" rx="5" fill="#fffaf0"/><use href="#i-cups" x="41" y="30" width="30" height="30"/></g><g transform="rotate(11 106 50)"><rect x="88" y="12" width="40" height="66" rx="5" fill="#fffaf0"/><use href="#i-clubs" x="93" y="26" width="30" height="30"/></g><circle cx="24" cy="80" r="8" fill="#161622"/><text x="24" y="83.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">1</text><rect x="128" y="72" width="16" height="16" rx="4" fill="#161622"/><text x="136" y="83.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">2</text></svg>
             <h2 class="pp-mode-title">2 players</h2>
-            <p class="pp-mode-text">Pass the device — hands stay hidden.</p>
+            <p class="pp-mode-text">Same device, pass and play: hands stay hidden until each player is ready.</p>
             <button id="btn-duo" class="pp-btn primary" type="button">Play</button>
           </article>
           <article class="pp-mode">
-            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#f3ead6"/><ellipse cx="80" cy="54" rx="72" ry="34" fill="rgba(178,40,48,.4)"/><g transform="rotate(-8 80 52)"><rect x="60" y="16" width="40" height="66" rx="5" fill="#fffaf0"/><use href="#i-coins" x="65" y="30" width="30" height="30"/></g><path d="M64 14a22 22 0 0 1 32 0M70 20a13 13 0 0 1 20 0" fill="none" stroke="#b22830" stroke-width="3" stroke-linecap="round"/></svg>
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#6a3820"/><rect x="10" y="14" width="140" height="64" rx="8" fill="#f4ede0"/><path d="M10 30h140M10 46h140M10 62h140M34 14v64M58 14v64M82 14v64M106 14v64M130 14v64" stroke="rgba(190,40,40,.45)" stroke-width="8"/><g transform="rotate(-8 80 52)"><rect x="60" y="16" width="40" height="66" rx="5" fill="#fffaf0"/><use href="#i-coins" x="65" y="30" width="30" height="30"/></g><path d="M64 14a22 22 0 0 1 32 0M70 20a13 13 0 0 1 20 0" fill="none" stroke="#b22830" stroke-width="3" stroke-linecap="round"/></svg>
             <h2 class="pp-mode-title">Online</h2>
-            <p class="pp-mode-text">Play a friend with a code, or a quick match.</p>
+            <p class="pp-mode-text">Play a friend with a code, or a quick match. The ping sits bottom-left.</p>
             <button id="btn-online" class="pp-btn primary" type="button">Play online</button>
           </article>
         </div>
